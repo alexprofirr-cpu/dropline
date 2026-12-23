@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Play Dropline</title>
+<meta name="description" content="Urban downhill bike game. Plays right here in the browser, on computers and phones.">
+<meta name="theme-color" content="#f6f9fc">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dropline">
+<link rel="manifest" href="app.json">
+<link rel="apple-touch-icon" href="../img/icon.png">
+<link rel="icon" href="../img/icon.png">
+<style>
+@font-face{font-family:Unbounded;src:url(../fonts/unbounded.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:Figtree;src:url(../fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+html,body{margin:0;height:100%;overflow:hidden;background:#f6f9fc;color:#0d1c3f;font-family:Figtree,sans-serif;touch-action:none;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+canvas{display:block;outline:none;touch-action:none}
+#load{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;background:#f6f9fc;transition:opacity .4s;padding:24px;text-align:center}
+#load h1{font:760 clamp(34px,7vw,72px)/1 Unbounded,sans-serif;margin:0}
+#track{width:min(420px,76vw);height:46px}
+#track path{fill:none;stroke-width:7;stroke-linecap:round}
+#msg{font-weight:600;font-size:17px;min-height:1.4em;max-width:34ch;line-height:1.4}
+a{color:#2340ff}
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0">Your browser cannot show this game.</canvas>
+<div id="load" role="status">
+  <h1>Dropline</h1>
+  <svg id="track" viewBox="0 0 420 46" aria-hidden="true"><path d="M8 8 L412 38" stroke="#cbd9ea"/><path id="bar" d="M8 8 L412 38" stroke="#2340ff" pathLength="100" stroke-dasharray="0 200"/><circle id="dot" cx="8" cy="8" r="9" fill="#2340ff" stroke="#fff" stroke-width="4"/></svg>
+  <div id="msg">Loading the game...</div>
+</div>
+<script src="index.js"></script>
+<script>
+(function(){
+  var P={"index.wasm":{"size":43699190,"gz":9402730,"parts":["wasm_0.gz","wasm_1.gz","wasm_2.gz"]},"index.pck":{"size":23531184,"gz":15119067,"parts":["pck_0.gz","pck_1.gz","pck_2.gz","pck_3.gz","pck_4.gz"]}},S={};for(var k in P)S[k]=P[k].size;
+  // the big files travel in small compressed pieces and are put back together here
+  var f0=window.fetch;window.fetch=function(u,o){var n=String(u&&u.url||u).split('?')[0].split('/').pop(),q=P[n];if(!q)return f0.apply(this,arguments);var i=0,rd=null;var st=new ReadableStream({async pull(c){for(;;){if(!rd){if(i>=q.parts.length){c.close();return}var r=await f0(q.parts[i++]+'?v='+q.gz);if(!r.ok){c.error(new Error('download failed'));return}rd=r.body.getReader()}var x=await rd.read();if(x.done){rd=null;continue}c.enqueue(x.value);return}}}).pipeThrough(new DecompressionStream('gzip'));return Promise.resolve(new Response(st,{headers:{'content-type':n.slice(-5)==='.wasm'?'application/wasm':'application/octet-stream'}}))};
+  var bar=document.getElementById('bar'),dot=document.getElementById('dot'),msg=document.getElementById('msg'),load=document.getElementById('load');
+  function set(p){bar.setAttribute('stroke-dasharray',(p*100)+' 200');dot.setAttribute('cx',8+404*p);dot.setAttribute('cy',8+30*p)}
+  function fail(t){msg.innerHTML='';msg.append(t+' ');var a=document.createElement('a');a.href='../';a.textContent='Back to the website';msg.append(a)}
+  window.dropReady=function(){load.style.opacity=0;setTimeout(function(){load.remove()},450)};
+  if(!window.DecompressionStream||!window.ReadableStream){fail('This browser is too old for the game. Update it, or use the newest Chrome or Safari.');return}
+  var miss=Engine.getMissingFeatures({threads:false});
+  if(miss.length){fail('This browser is missing something the game needs ('+miss.join(', ')+'). Try the newest Chrome, Edge, Firefox or Safari.');return}
+  var e=new Engine({args:[],canvasResizePolicy:2,executable:'index',experimentalVK:true,fileSizes:S,focusCanvas:true,gdextensionLibs:[],ensureCrossOriginIsolationHeaders:false,serviceWorker:''});
+  e.startGame({onProgress:function(c,t){if(t>0){set(Math.min(1,c/t));msg.textContent=c<t?'Loading the game... '+Math.round(c/t*100)+'%':'Building the town...'}}}).catch(function(x){fail('The game could not start: '+(x&&x.message||x)+'.')});
+  document.addEventListener('gesturestart',function(ev){ev.preventDefault()});
+  document.addEventListener('contextmenu',function(ev){ev.preventDefault()});
+})();
+</script>
+</body>
+</html>
