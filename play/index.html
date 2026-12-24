@@ -35,7 +35,7 @@ a{color:#2340ff}
 <script src="index.js"></script>
 <script>
 (function(){
-  var P={"index.wasm":{"size":43699190,"gz":9402730,"parts":["wasm_0.gz","wasm_1.gz","wasm_2.gz"]},"index.pck":{"size":26754896,"gz":19572438,"parts":["pck13_0.gz","pck13_1.gz","pck13_2.gz","pck13_3.gz","pck13_4.gz","pck13_5.gz"]}},S={};for(var k in P)S[k]=P[k].size;
+  var P={"index.wasm":{"size":43699190,"gz":9402730,"parts":["wasm_0.gz","wasm_1.gz","wasm_2.gz"]},"index.pck":{"size":27569920,"gz":20376296,"parts":["pck14_0.gz","pck14_1.gz","pck14_2.gz","pck14_3.gz","pck14_4.gz","pck14_5.gz"]}},S={};for(var k in P)S[k]=P[k].size;
   // the big files travel in small compressed pieces and are put back together here
   var f0=window.fetch;window.fetch=function(u,o){var n=String(u&&u.url||u).split('?')[0].split('/').pop(),q=P[n];if(!q)return f0.apply(this,arguments);var i=0,rd=null;var st=new ReadableStream({async pull(c){for(;;){if(!rd){if(i>=q.parts.length){c.close();return}var r=await f0(q.parts[i++]+'?v='+q.gz);if(!r.ok){c.error(new Error('download failed'));return}rd=r.body.getReader()}var x=await rd.read();if(x.done){rd=null;continue}c.enqueue(x.value);return}}}).pipeThrough(new DecompressionStream('gzip'));return Promise.resolve(new Response(st,{headers:{'content-type':n.slice(-5)==='.wasm'?'application/wasm':'application/octet-stream'}}))};
   var bar=document.getElementById('bar'),dot=document.getElementById('dot'),msg=document.getElementById('msg'),load=document.getElementById('load');
