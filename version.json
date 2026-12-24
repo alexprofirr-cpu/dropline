@@ -1,13 +1,14 @@
 {
- "build": 14,
- "version": "0.14",
- "notes": "Realistic jumps, sharp graphics, no riding into walls",
- "sha256": "a715fca38b667b614f68486747aba6031ae386ba6df6a73b74b5e375e96a996a",
- "size": 152019232,
+ "build": 15,
+ "version": "0.15",
+ "notes": "New map: a real street in Dublin, with little ramps",
+ "sha256": "081190d19973a75b55651b2a1d8bd47af664140282d66f339aea6e51eb812309",
+ "size": 167922608,
  "parts": [
-  "https://alexprofirr-cpu.github.io/dropline/dl/data_14_0.bin",
-  "https://alexprofirr-cpu.github.io/dropline/dl/data_14_1.bin",
-  "https://alexprofirr-cpu.github.io/dropline/dl/data_14_2.bin",
-  "https://alexprofirr-cpu.github.io/dropline/dl/data_14_3.bin"
+  "https://alexprofirr-cpu.github.io/dropline/dl/data_15_0.bin",
+  "https://alexprofirr-cpu.github.io/dropline/dl/data_15_1.bin",
+  "https://alexprofirr-cpu.github.io/dropline/dl/data_15_2.bin",
+  "https://alexprofirr-cpu.github.io/dropline/dl/data_15_3.bin",
+  "https://alexprofirr-cpu.github.io/dropline/dl/data_15_4.bin"
  ]
 }
