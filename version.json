@@ -1,0 +1,14 @@
+{
+ "build": 13,
+ "version": "0.13",
+ "notes": "20 maps, new rider, real sounds",
+ "sha256": "c0fe3c5c1a1d0e10388599bbe0c5537f48366f3ec82e6b7249966ed15c7260f7",
+ "size": 191397872,
+ "parts": [
+  "https://alexprofirr-cpu.github.io/dropline/dl/data_13_0.bin",
+  "https://alexprofirr-cpu.github.io/dropline/dl/data_13_1.bin",
+  "https://alexprofirr-cpu.github.io/dropline/dl/data_13_2.bin",
+  "https://alexprofirr-cpu.github.io/dropline/dl/data_13_3.bin",
+  "https://alexprofirr-cpu.github.io/dropline/dl/data_13_4.bin"
+ ]
+}
